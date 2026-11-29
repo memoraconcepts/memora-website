@@ -126,7 +126,7 @@ section{padding-block:clamp(72px,10vw,128px)}
 @media (max-width:600px){.grid{grid-template-columns:1fr}}
 .card{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:12px;min-width:0}
 .card:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:8px}
-.card .ph{overflow:hidden;border-radius:8px;background:var(--stage-2)}
+.card .ph{position:relative;overflow:hidden;border-radius:8px;background:var(--stage-2)}
 .card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}
 .card:hover img{transform:scale(1.04)}
 .card.wide img{aspect-ratio:8/3}
@@ -306,6 +306,7 @@ a.way:hover{border-color:var(--gold)}
 </style>
 <link rel="stylesheet" href="/css/nav.css?v=4">
 <link rel="stylesheet" href="/css/mo.css?v=1">
+<link rel="stylesheet" href="/css/gallery.css?v=1">
 </head>
 <body>
 
@@ -477,6 +478,7 @@ a.way:hover{border-color:var(--gold)}
 <script>
 (function(){
   var W=[
+    {t:'Manyatta Homecoming',k:'activation',tag:'Activation',img:'manyatta_1',s:'Event design and branding, Nairobi',made:'Stage walls, entrance, lounge, bar, photo booth',role:'Designed and branded by Memora for Bakozi East Africa',x:'',g:'manyatta',n:8},
     {t:'Tusker Lite',k:'activation',tag:'Activation',img:'tusker_booth',s:'Photo booth and backdrop artwork',made:'Photo booth artwork, backdrops',role:'Design by our team with a partner agency',x:'Neon-green booth and backdrop artwork built for photos and sharing.',wide:true},
     {t:'NRG 106.5FM',k:'activation',tag:'Activation',img:'nrg_booth',s:'High School Energizer activation walls',made:'3D booth renders, wall graphics',role:'Design by our team',x:'Graffiti-style activation walls and booth renders for a school tour.'},
     {t:'MTN Pulse',k:'campaign',tag:'Campaign',img:'pulse_nation',s:'Pulse Nation campaign and event branding',made:'Key visual, social set, event branding',role:'Design by our team with a partner agency',x:'A youth campaign key visual carried from social posts to event walls.'},
@@ -490,25 +492,25 @@ a.way:hover{border-color:var(--gold)}
     {t:'Logo design',k:'brand',tag:'Brand',img:'logos',s:'Identities for Ugandan businesses',made:'Logos and brand marks',role:'Memora clients and team work',x:'Marks for businesses including Kores Eye Care and Tarn Energy.'}
   ];
   var grid=document.getElementById('grid'), reel=document.getElementById('reel');
-  var DIMS={"toyota":[1200,635],"guinness":[1200,536],"vivo":[1200,641],"logos":[1200,407],"pulse_nation":[1200,1003],"fida":[1200,630],"smirnoff":[1200,653],"minute_maid":[1200,801],"mtn_pulse":[1200,737],"tusker_booth":[1200,591],"nrg_booth":[1200,630],"nrg_booth2":[1200,630],"bellazuri_1":[1200,675]};
+  var DIMS={"manyatta_1":[1200,900],"toyota":[1200,635],"guinness":[1200,536],"vivo":[1200,641],"logos":[1200,407],"pulse_nation":[1200,1003],"fida":[1200,630],"smirnoff":[1200,653],"minute_maid":[1200,801],"mtn_pulse":[1200,737],"tusker_booth":[1200,591],"nrg_booth":[1200,630],"nrg_booth2":[1200,630],"bellazuri_1":[1200,675]};
   function srcs(n){return 'src="img/'+n+'.webp?v=2" srcset="img/'+n+'-640.webp?v=2 640w, img/'+n+'.webp?v=2 1200w, img/'+n+'-2000.webp?v=2 2000w"'}
   function dims(n){var d=DIMS[n]||[1200,800];return ' width="'+d[0]+'" height="'+d[1]+'"'}
   function card(w,i){
     var b=document.createElement('button'); b.className='card'; b.dataset.k=w.k; b.dataset.i=i;
     
-    b.innerHTML='<div class="ph"><img loading="lazy" decoding="async"'+dims(w.img)+' '+srcs(w.img)+' sizes="(max-width:600px) calc(100vw - 32px), (max-width:980px) 50vw, 400px" alt="'+w.t+': '+w.s+'"></div><div class="meta"><h3>'+w.t+'</h3><span class="tag">'+w.tag+'</span></div><p>'+w.s+'</p>';
+    b.innerHTML='<div class="ph"><img loading="lazy" decoding="async"'+dims(w.img)+' '+srcs(w.img)+' sizes="(max-width:600px) calc(100vw - 32px), (max-width:980px) 50vw, 400px" alt="'+w.t+': '+w.s+'">'+(w.g?'<span class="gal-badge" aria-hidden="true">'+w.n+' photos</span>':'')+'</div><div class="meta"><h3>'+w.t+'</h3><span class="tag">'+w.tag+'</span></div><p>'+w.s+'</p>';
     b.addEventListener('click',function(){openW(i)}); return b;
   }
   // homepage shows six highlights; the full list lives on /work/
-  [0,2,1,4,3,6].forEach(function(i){grid.appendChild(card(W[i],i))});
+  [0,1,3,2,5,4].forEach(function(i){grid.appendChild(card(W[i],i))});
   // reel: two copies for a seamless loop
-  var picks=[0,2,4,1,3,5,6,9];
+  var picks=[0,1,3,5,2,4,6,7,10];
   for(var r=0;r<2;r++){picks.forEach(function(i,n){var w=W[i];var f=document.createElement('div');f.className='frame';if(r)f.setAttribute('aria-hidden','true');
     f.innerHTML='<img'+dims(w.img)+' '+srcs(w.img)+' sizes="(max-width:600px) 260px, 360px" alt="'+(r?'':w.t)+'"><span>M–'+String(n+1).padStart(2,'0')+' · '+w.t.toUpperCase()+'</span>';reel.appendChild(f)})}
   if('IntersectionObserver' in window){var reelBox=reel.parentNode;new IntersectionObserver(function(es){reelBox.classList.toggle('off',!es[0].isIntersecting)}).observe(reelBox)}
   // dialog
   var d=document.getElementById('dlg');
-  function openW(i){var w=W[i];
+  function openW(i){var w=W[i];if(w.g&&window.openGallery){window.openGallery(w.g);return}
     var di=document.getElementById('dlgImg');di.sizes='(max-width:760px) 100vw, 560px';di.srcset='img/'+w.img+'-640.webp?v=2 640w, img/'+w.img+'.webp?v=2 1200w, img/'+w.img+'-2000.webp?v=2 2000w';di.src='img/'+w.img+'.webp?v=2';document.getElementById('dlgImg').alt=w.t+': '+w.s;
     document.getElementById('dlgTag').textContent=w.tag;document.getElementById('dlgTitle').textContent=w.t;
     document.getElementById('dlgText').textContent=w.x;document.getElementById('dlgMade').textContent=w.made;document.getElementById('dlgRole').textContent=w.role;
@@ -519,6 +521,7 @@ a.way:hover{border-color:var(--gold)}
 })();
 </script>
 
+<script src="/js/gallery.js?v=1" defer></script>
 <script src="/js/nav.js?v=1" defer></script>
 <script src="/js/mo.js?v=2" defer></script>
 </body>

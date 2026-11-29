@@ -4,6 +4,13 @@ Live site: https://memoraconcepts.com
 Source: GitHub memoraconcepts/memora-website (branch main). Every push to main goes live on Netlify within about a minute.
 This folder on the Desktop is a copy of the live site files, refreshed after each change.
 
+## 29 Nov 2026
+
+- **New project: Manyatta Homecoming (Nairobi, Kenya).** Event design and branding by Memora for Bakozi East Africa. Credited on the site as "Designed and branded by Memora for Bakozi East Africa".
+- **Photo gallery.** The project opens on the stage shot. Clicking it (or "View all 8 photos") opens a gallery with arrows, thumbnails and swipe on phones. It is first on the Work page, first on the homepage grid and first in the moving reel.
+- 8 photos added (img/manyatta_1 to manyatta_8). Seven of them are cut from the AI-enhanced collages, which have some warped small print; swap in the original camera photos when they arrive.
+- The gallery is reusable: any future project can get one by adding it to js/gallery.js.
+
 ## 17 Oct 2026
 
 - **No prices on the site.** All rates removed from pages, FAQs, search-engine data and Mo. Visitors are asked to request a quote instead.
@@ -42,6 +49,7 @@ This folder on the Desktop is a copy of the live site files, refreshed after eac
 - Add an Industries menu only once 2–3 real pages exist. Next page: /afcon-2027/.
 
 ## Still open
+- Manyatta: replace the enhanced images with the original camera photos.
 - Confirm Netlify emails land in the inbox after the allowlist. If not, switch to Resend (email sent from your own domain).
 - Founding offer fine print: what "locked for life" means after a pause or cancel.
 - Agency design desk rate card (the site says "on request").
