@@ -61,5 +61,5 @@
     if(d.showModal)d.showModal();else d.setAttribute('open','');
   };
   document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('figure[data-gallery]')){e.preventDefault();window.openGallery(e.target.getAttribute('data-gallery'))}});
-  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-gallery]');if(t){e.preventDefault();window.openGallery(t.getAttribute('data-gallery'))}});
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-gallery]');if(t){e.preventDefault();window.openGallery(t.getAttribute('data-gallery'),+(t.getAttribute('data-start')||0))}});
 })();

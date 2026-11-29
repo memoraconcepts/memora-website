@@ -32,3 +32,17 @@ dialog.gal::backdrop{background:rgba(8,7,5,.85)}
 .work-item figure[data-gallery]{cursor:zoom-in;position:relative}
 .gal-badge{position:absolute;right:12px;bottom:12px;background:rgba(18,16,13,.82);color:var(--bone);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
 .gal-open{margin-top:6px}
+/* Case study pages */
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.case-grid figure{margin:0}
+.case-grid figcaption,.hero-grid figure figcaption{font-size:14px;color:var(--bone-2);margin-top:8px}
+.case-open{all:unset;display:block;cursor:zoom-in;border-radius:10px;overflow:hidden;width:100%;aspect-ratio:16/10;background:var(--stage-2)}
+.case-open:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.case-open img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.case-open:hover img{transform:scale(1.03)}
+.hero-grid .case-open{aspect-ratio:4/3}
+.case-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0}
+.case-facts div{border-top:2px solid var(--gold);padding-top:10px}
+.case-facts dt{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.case-facts dd{margin:4px 0 0;font-weight:600}
+@media (max-width:760px){.case-grid{grid-template-columns:1fr}.case-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}

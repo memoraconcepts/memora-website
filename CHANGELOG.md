@@ -4,6 +4,14 @@ Live site: https://memoraconcepts.com
 Source: GitHub memoraconcepts/memora-website (branch main). Every push to main goes live on Netlify within about a minute.
 This folder on the Desktop is a copy of the live site files, refreshed after each change.
 
+## 29 Nov 2026 (evening): search visibility
+
+- **New page: /graphic-design/** ("Graphic design company in Kampala, Uganda"). Posters, flyers, banners, brochures, menus, social graphics; one-off or monthly plan; 5 FAQs. Added to the Services menu, footer, homepage services and Mo.
+- **New case study page: /work/manyatta-homecoming/** with all 8 photos as real page content (search engines can now see them) plus the tap-to-enlarge gallery. The Work page links to it.
+- **Homepage** now says "Branding & Graphic Design Company in Kampala, Uganda" in the title, description and headline. Search-engine data lists graphic design as a service and Kenya as an area served.
+- **llms.txt added** at memoraconcepts.com/llms.txt: a plain summary of who Memora is, services, contacts and how work is credited, for AI assistants.
+- Sitemap now lists 11 pages.
+
 ## 29 Nov 2026
 
 - **New project: Manyatta Homecoming (Nairobi, Kenya).** Event design and branding by Memora for Bakozi East Africa. Credited on the site as "Designed and branded by Memora for Bakozi East Africa".
@@ -49,6 +57,8 @@ This folder on the Desktop is a copy of the live site files, refreshed after eac
 - Add an Industries menu only once 2–3 real pages exist. Next page: /afcon-2027/.
 
 ## Still open
+- Search Console + Bing Webmaster: verify the site and submit the sitemap (needs a DNS record at Cloudflare).
+- Free profiles on Clutch, Sortlist, TechBehemoths, GoodFirms, DesignRush and Dribbble (these own page one for "branding company Uganda").
 - Manyatta: replace the enhanced images with the original camera photos.
 - Confirm Netlify emails land in the inbox after the allowlist. If not, switch to Resend (email sent from your own domain).
 - Founding offer fine print: what "locked for life" means after a pause or cancel.
