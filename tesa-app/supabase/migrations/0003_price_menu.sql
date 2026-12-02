@@ -1,0 +1,42 @@
+-- Price menu from the prototype. Items marked pilot are confirmed for the
+-- Ntinda pilot; the rest are drafts until the owner confirms them.
+insert into public.trades (id, name, tech_trade, icon, sort) values
+  ('electrical', 'Electrical', 'Electrical', 'bolt', 1),
+  ('plumbing', 'Plumbing', 'Plumbing', 'drop', 2),
+  ('solar', 'Solar', 'Solar', 'sun', 3),
+  ('appliances', 'Appliances', 'Electrical', 'plug', 4),
+  ('carpentry', 'Carpentry', 'Carpentry', 'hammer', 5),
+  ('painting', 'Painting', 'Painting', 'brush', 6),
+  ('security', 'Security', 'Carpentry', 'cctv', 7);
+
+insert into public.job_items (id, trade_id, name, kind, price, range_label, duration, pilot, sort) values
+  ('e1', 'electrical', 'Fix a socket or switch', 'fixed', 40000, null, 'About 1 hour', true, 1),
+  ('e2', 'electrical', 'Replace light fittings', 'fixed', 35000, null, 'About 1 hour', true, 2),
+  ('e3', 'electrical', 'Install a ceiling fan', 'fixed', 60000, null, '1–2 hours', false, 3),
+  ('e4', 'electrical', 'Fix a tripping breaker', 'fixed', 50000, null, 'About 1 hour', false, 4),
+  ('e5', 'electrical', 'Home electrical safety check', 'fixed', 70000, null, 'About 2 hours', false, 5),
+  ('e6', 'electrical', 'Rewire one room', 'site_visit', null, 'UGX 250k–450k', '1–2 days', true, 6),
+  ('p1', 'plumbing', 'Fix a leaking pipe or tap', 'fixed', 50000, null, 'About 1 hour', true, 1),
+  ('p2', 'plumbing', 'Unblock a drain or toilet', 'fixed', 60000, null, '1–2 hours', true, 2),
+  ('p3', 'plumbing', 'Fix a toilet cistern', 'fixed', 45000, null, 'About 1 hour', false, 3),
+  ('p4', 'plumbing', 'Install a sink or basin', 'fixed', 90000, null, '2–3 hours', false, 4),
+  ('p5', 'plumbing', 'Clean a water tank', 'fixed', 120000, null, 'Half a day', false, 5),
+  ('p6', 'plumbing', 'Repair a water pump', 'site_visit', null, 'UGX 100k–300k', 'Varies', false, 6),
+  ('p7', 'plumbing', 'Install a water heater', 'site_visit', null, 'UGX 150k–250k', 'Half a day', true, 7),
+  ('s1', 'solar', 'Panel cleaning and check', 'fixed', 80000, null, '1–2 hours', true, 1),
+  ('s2', 'solar', 'Inverter check', 'fixed', 70000, null, 'About 1 hour', false, 2),
+  ('s3', 'solar', 'Battery replacement', 'site_visit', null, 'UGX 120k–200k', '1–2 hours', true, 3),
+  ('s4', 'solar', 'New solar system', 'site_visit', null, 'Quoted on site', '1–3 days', true, 4),
+  ('a1', 'appliances', 'Mount a TV on the wall', 'fixed', 50000, null, 'About 1 hour', false, 1),
+  ('a2', 'appliances', 'Fridge or freezer repair', 'site_visit', null, 'Quoted on site', 'Varies', false, 2),
+  ('a3', 'appliances', 'Washing machine repair', 'site_visit', null, 'Quoted on site', 'Varies', false, 3),
+  ('a4', 'appliances', 'Cooker or oven repair', 'site_visit', null, 'Quoted on site', 'Varies', false, 4),
+  ('k1', 'carpentry', 'Fix a door or hinge', 'fixed', 45000, null, 'About 1 hour', false, 1),
+  ('k2', 'carpentry', 'Assemble furniture', 'fixed', 50000, null, '1–2 hours', false, 2),
+  ('k3', 'carpentry', 'Put up curtain rails', 'fixed', 40000, null, 'About 1 hour', false, 3),
+  ('k4', 'carpentry', 'Kitchen cabinet repair', 'site_visit', null, 'Quoted on site', 'Varies', false, 4),
+  ('n1', 'painting', 'Touch up one wall', 'fixed', 80000, null, 'Half a day', false, 1),
+  ('n2', 'painting', 'Paint one room', 'site_visit', null, 'UGX 300k–600k', '1–2 days', false, 2),
+  ('x1', 'security', 'Fit a new door lock', 'fixed', 45000, null, 'About 1 hour', false, 1),
+  ('x2', 'security', 'Gate motor repair', 'site_visit', null, 'Quoted on site', 'Varies', false, 2),
+  ('x3', 'security', 'Install CCTV cameras', 'site_visit', null, 'Quoted on site', '1–2 days', false, 3);
